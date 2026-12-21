@@ -1,33 +1,33 @@
-import React, { useState } from 'react';
-import { 
-  X, 
-  ShieldCheck, 
-  Lock, 
-  UserPlus, 
-  Trash2, 
-  Edit3, 
-  RotateCcw, 
-  Upload, 
-  Users, 
+import React, { useState } from "react";
+import {
+  X,
+  ShieldCheck,
+  Lock,
+  UserPlus,
+  Trash2,
+  Edit3,
+  RotateCcw,
+  Upload,
+  Users,
   Info,
-  Flame, 
-  Share2, 
-  Calendar, 
-  Plus, 
-  Minus, 
+  Flame,
+  Share2,
+  Calendar,
+  Plus,
+  Minus,
   Zap,
-  KeyRound
-} from 'lucide-react';
-import { useFootball } from '../context/FootballContext';
-import { PRESET_AVATARS } from '../data/initialData';
-import ImageWithFallback from './ImageWithFallback';
+  KeyRound,
+} from "lucide-react";
+import { useFootball } from "../context/FootballContext";
+import { PRESET_AVATARS } from "../data/initialData";
+import ImageWithFallback from "./ImageWithFallback";
 
 export default function AdminModal() {
-  const { 
-    isAdminModalOpen, 
-    setIsAdminModalOpen, 
-    isAdmin, 
-    loginAdmin, 
+  const {
+    isAdminModalOpen,
+    setIsAdminModalOpen,
+    isAdmin,
+    loginAdmin,
     logoutAdmin,
     players,
     addPlayer,
@@ -42,29 +42,29 @@ export default function AdminModal() {
     resetAllStatsToZero,
     lastUpdatedPlayerId,
     cloudSyncStatus,
-    refreshFromCloud
+    refreshFromCloud,
   } = useFootball();
 
-  const [activeTab, setActiveTab] = useState('live'); // 'live' | 'players' | 'team'
-  const [loginInput, setLoginInput] = useState('');
-  const [passwordInput, setPasswordInput] = useState('');
-  
+  const [activeTab, setActiveTab] = useState("live"); // 'live' | 'players' | 'team'
+  const [loginInput, setLoginInput] = useState("");
+  const [passwordInput, setPasswordInput] = useState("");
+
   // Player form state
   const [editingPlayerId, setEditingPlayerId] = useState(null);
   const [isPlayerFormOpen, setIsPlayerFormOpen] = useState(false);
   const [playerFormData, setPlayerFormData] = useState({
-    name: '',
+    name: "",
     jerseyNumber: 10,
-    position: 'Hujumchi',
-    className: '8-D sinf',
+    position: "Hujumchi",
+    className: "8-D sinf",
     goals: 0,
     assists: 0,
     matches: 0,
     photoUrl: PRESET_AVATARS[0],
-    bio: '',
+    bio: "",
     foot: "O‘ng",
     height: "175 sm",
-    mvpCount: 0
+    mvpCount: 0,
   });
 
   // Team form state
@@ -77,8 +77,8 @@ export default function AdminModal() {
     e.preventDefault();
     const success = loginAdmin(loginInput, passwordInput);
     if (success) {
-      setLoginInput('');
-      setPasswordInput('');
+      setLoginInput("");
+      setPasswordInput("");
     }
   };
 
@@ -88,7 +88,7 @@ export default function AdminModal() {
     if (file) {
       const reader = new FileReader();
       reader.onloadend = () => {
-        setPlayerFormData(prev => ({ ...prev, photoUrl: reader.result }));
+        setPlayerFormData((prev) => ({ ...prev, photoUrl: reader.result }));
       };
       reader.readAsDataURL(file);
     }
@@ -104,7 +104,10 @@ export default function AdminModal() {
       goals: Math.max(0, parseInt(playerFormData.goals, 10) || 0),
       assists: Math.max(0, parseInt(playerFormData.assists, 10) || 0),
       matches: Math.max(0, parseInt(playerFormData.matches, 10) || 0),
-      jerseyNumber: Math.max(1, parseInt(playerFormData.jerseyNumber, 10) || 10)
+      jerseyNumber: Math.max(
+        1,
+        parseInt(playerFormData.jerseyNumber, 10) || 10,
+      ),
     };
 
     if (editingPlayerId) {
@@ -123,15 +126,15 @@ export default function AdminModal() {
       name: p.name,
       jerseyNumber: p.jerseyNumber,
       position: p.position,
-      className: p.className || '8-D sinf',
+      className: p.className || "8-D sinf",
       goals: p.goals,
       assists: p.assists,
       matches: p.matches,
       photoUrl: p.photoUrl,
-      bio: p.bio || '',
+      bio: p.bio || "",
       foot: p.foot || "O‘ng",
       height: p.height || "175 sm",
-      mvpCount: p.mvpCount || 0
+      mvpCount: p.mvpCount || 0,
     });
     setIsPlayerFormOpen(true);
   };
@@ -139,14 +142,13 @@ export default function AdminModal() {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
       {/* Backdrop */}
-      <div 
+      <div
         onClick={() => setIsAdminModalOpen(false)}
-        className="fixed inset-0 bg-black/85 backdrop-blur-md transition-opacity" 
+        className="fixed inset-0 bg-black/85 backdrop-blur-md transition-opacity"
       />
 
       {/* Main Panel Box */}
       <div className="relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-slate-950 border border-slate-700/80 rounded-3xl shadow-[0_0_60px_rgba(0,0,0,0.95)] z-10 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-        
         {/* Top Header */}
         <div className="p-5 sm:p-6 border-b border-slate-800 flex items-center justify-between bg-slate-900/60">
           <div className="flex items-center gap-3">
@@ -159,27 +161,46 @@ export default function AdminModal() {
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                   ADMIN v2.0
                 </span>
-                <span className={`text-[10px] font-mono px-2 py-0.5 rounded border flex items-center gap-1 ${
-                  cloudSyncStatus === 'syncing' ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' :
-                  cloudSyncStatus === 'connected' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' :
-                  cloudSyncStatus === 'connecting' ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40' :
-                  cloudSyncStatus === 'unconfigured' ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' :
-                  'bg-rose-500/20 text-rose-300 border-rose-500/40'
-                }`}>
-                  <span className={`w-1.5 h-1.5 rounded-full ${
-                    cloudSyncStatus === 'syncing' ? 'bg-amber-400 animate-spin' :
-                    cloudSyncStatus === 'connected' ? 'bg-emerald-400 animate-pulse' :
-                    cloudSyncStatus === 'connecting' ? 'bg-cyan-400 animate-pulse' :
-                    cloudSyncStatus === 'unconfigured' ? 'bg-amber-400' : 'bg-rose-400'
-                  }`}></span>
-                  {cloudSyncStatus === 'syncing' ? 'Bulutga saqlanmoqda...' :
-                   cloudSyncStatus === 'connected' ? '🟢 Supabase Jonli (Ulangan)' :
-                   cloudSyncStatus === 'connecting' ? 'Ulanmoqda...' :
-                   cloudSyncStatus === 'unconfigured' ? '🟡 Supabase .env kutilmoqda' : 'Oflayn rejim'}
+                <span
+                  className={`text-[10px] font-mono px-2 py-0.5 rounded border flex items-center gap-1 ${
+                    cloudSyncStatus === "syncing"
+                      ? "bg-amber-500/20 text-amber-300 border-amber-500/40"
+                      : cloudSyncStatus === "connected"
+                        ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
+                        : cloudSyncStatus === "connecting"
+                          ? "bg-cyan-500/20 text-cyan-300 border-cyan-500/40"
+                          : cloudSyncStatus === "unconfigured"
+                            ? "bg-amber-500/20 text-amber-300 border-amber-500/40"
+                            : "bg-rose-500/20 text-rose-300 border-rose-500/40"
+                  }`}
+                >
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      cloudSyncStatus === "syncing"
+                        ? "bg-amber-400 animate-spin"
+                        : cloudSyncStatus === "connected"
+                          ? "bg-emerald-400 animate-pulse"
+                          : cloudSyncStatus === "connecting"
+                            ? "bg-cyan-400 animate-pulse"
+                            : cloudSyncStatus === "unconfigured"
+                              ? "bg-amber-400"
+                              : "bg-rose-400"
+                    }`}
+                  ></span>
+                  {cloudSyncStatus === "syncing"
+                    ? "Bulutga saqlanmoqda..."
+                    : cloudSyncStatus === "connected"
+                      ? "🟢 Supabase Jonli (Ulangan)"
+                      : cloudSyncStatus === "connecting"
+                        ? "Ulanmoqda..."
+                        : cloudSyncStatus === "unconfigured"
+                          ? "🟡 Supabase .env kutilmoqda"
+                          : "Oflayn rejim"}
                 </span>
               </h2>
               <p className="text-xs text-slate-400 mt-0.5">
-                Jonli hisoblagich (+1 / -1), barcha o‘quvchilar telefonlariga bir zumda uzatiladi
+                Jonli hisoblagich (+1 / -1), barcha o‘quvchilar telefonlariga
+                bir zumda uzatiladi
               </p>
             </div>
           </div>
@@ -198,12 +219,17 @@ export default function AdminModal() {
             <div className="w-16 h-16 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-emerald-400 mb-4 shadow-inner">
               <Lock className="w-8 h-8" />
             </div>
-            <h3 className="text-2xl font-black text-white mb-2">Admin Kirish</h3>
+            <h3 className="text-2xl font-black text-white mb-2">
+              Admin Kirish
+            </h3>
             <p className="text-xs text-slate-400 mb-6">
               Veb-saytni boshqarish uchun belgilangan login va parolni kiriting:
             </p>
 
-            <form onSubmit={handleLoginSubmit} className="w-full space-y-4 text-left">
+            <form
+              onSubmit={handleLoginSubmit}
+              className="w-full space-y-4 text-left"
+            >
               <div>
                 <label className="block text-xs font-semibold text-slate-300 mb-1">
                   Login
@@ -244,15 +270,14 @@ export default function AdminModal() {
         ) : (
           /* Admin Main Screen */
           <div className="flex-1 flex flex-col overflow-hidden">
-            
             {/* Admin Tabs */}
             <div className="flex border-b border-slate-800 bg-slate-900/40 px-6 gap-2 overflow-x-auto">
               <button
-                onClick={() => setActiveTab('live')}
+                onClick={() => setActiveTab("live")}
                 className={`py-3.5 px-4 text-xs sm:text-sm font-bold border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
-                  activeTab === 'live'
-                    ? 'border-emerald-400 text-emerald-400'
-                    : 'border-transparent text-slate-400 hover:text-slate-200'
+                  activeTab === "live"
+                    ? "border-emerald-400 text-emerald-400"
+                    : "border-transparent text-slate-400 hover:text-slate-200"
                 }`}
               >
                 <Zap className="w-4 h-4 text-emerald-400 fill-emerald-400" />
@@ -260,11 +285,11 @@ export default function AdminModal() {
               </button>
 
               <button
-                onClick={() => setActiveTab('players')}
+                onClick={() => setActiveTab("players")}
                 className={`py-3.5 px-4 text-xs sm:text-sm font-bold border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
-                  activeTab === 'players'
-                    ? 'border-emerald-400 text-emerald-400'
-                    : 'border-transparent text-slate-400 hover:text-slate-200'
+                  activeTab === "players"
+                    ? "border-emerald-400 text-emerald-400"
+                    : "border-transparent text-slate-400 hover:text-slate-200"
                 }`}
               >
                 <Users className="w-4 h-4" />
@@ -272,11 +297,11 @@ export default function AdminModal() {
               </button>
 
               <button
-                onClick={() => setActiveTab('team')}
+                onClick={() => setActiveTab("team")}
                 className={`py-3.5 px-4 text-xs sm:text-sm font-bold border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
-                  activeTab === 'team'
-                    ? 'border-emerald-400 text-emerald-400'
-                    : 'border-transparent text-slate-400 hover:text-slate-200'
+                  activeTab === "team"
+                    ? "border-emerald-400 text-emerald-400"
+                    : "border-transparent text-slate-400 hover:text-slate-200"
                 }`}
               >
                 <ShieldCheck className="w-4 h-4" />
@@ -286,9 +311,8 @@ export default function AdminModal() {
 
             {/* Content Body */}
             <div className="flex-1 overflow-y-auto p-6 space-y-6">
-              
               {/* TAB 1: LIVE COUNTER (+1 / -1) */}
-              {activeTab === 'live' && (
+              {activeTab === "live" && (
                 <div>
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 p-4 rounded-2xl bg-gradient-to-r from-emerald-950/40 via-emerald-900/20 to-slate-900/60 border border-emerald-500/40 shadow-lg">
                     <div>
@@ -297,7 +321,11 @@ export default function AdminModal() {
                         Har bir futbolchi uchun jonli +1 hisoblagich (Bulutli)
                       </h4>
                       <p className="text-xs text-slate-300 mt-1">
-                        Ixtiyoriy o‘yinchining Goli, Assisti yoki O‘yini oldidagi <b>+1</b> tugmasini bosing — ma'lumotlar avtomatik tarzda <b>Markaziy Bulutga</b> saqlanadi va <b>barcha sinfdoshlaringizning telefonlarida</b> ham darhol aks etadi!
+                        Ixtiyoriy o‘yinchining Goli, Assisti yoki O‘yini
+                        oldidagi <b>+1</b> tugmasini bosing — ma'lumotlar
+                        avtomatik tarzda <b>Markaziy Bulutga</b> saqlanadi va{" "}
+                        <b>barcha sinfdoshlaringizning telefonlarida</b> ham
+                        darhol aks etadi!
                       </p>
                     </div>
                   </div>
@@ -312,8 +340,8 @@ export default function AdminModal() {
                           key={player.id}
                           className={`p-3.5 rounded-2xl border transition-all duration-300 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                             isUpdated
-                              ? 'bg-emerald-950/40 border-emerald-400 shadow-[0_0_20px_rgba(0,245,118,0.3)]'
-                              : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'
+                              ? "bg-emerald-950/40 border-emerald-400 shadow-[0_0_20px_rgba(0,245,118,0.3)]"
+                              : "bg-slate-900/60 border-slate-800 hover:border-slate-700"
                           }`}
                         >
                           {/* Player info without #10 badge */}
@@ -332,24 +360,30 @@ export default function AdminModal() {
                                 {player.name}
                               </h5>
                               <div className="text-xs text-slate-400 flex items-center gap-2 mt-0.5">
-                                <span className="font-semibold text-slate-300">{player.className}</span>
+                                <span className="font-semibold text-slate-300">
+                                  {player.className}
+                                </span>
                                 <span>•</span>
-                                <span className="text-emerald-400">{player.position}</span>
+                                <span className="text-emerald-400">
+                                  {player.position}
+                                </span>
                               </div>
                             </div>
                           </div>
 
                           {/* Counters: Goals, Assists, Matches */}
                           <div className="flex items-center gap-3 flex-wrap">
-                            
                             {/* Goals */}
                             <div className="flex flex-col items-center bg-slate-950 p-2 rounded-xl border border-emerald-500/30">
                               <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider mb-1 flex items-center gap-0.5">
-                                <Flame className="w-3 h-3 fill-emerald-400" /> Gollar
+                                <Flame className="w-3 h-3 fill-emerald-400" />{" "}
+                                Gollar
                               </span>
                               <div className="flex items-center gap-1.5">
                                 <button
-                                  onClick={() => decrementStat(player.id, 'goals')}
+                                  onClick={() =>
+                                    decrementStat(player.id, "goals")
+                                  }
                                   title="-1 Gol"
                                   className="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-xs font-bold active:scale-95"
                                 >
@@ -359,7 +393,9 @@ export default function AdminModal() {
                                   {player.goals}
                                 </span>
                                 <button
-                                  onClick={() => incrementStat(player.id, 'goals', 1)}
+                                  onClick={() =>
+                                    incrementStat(player.id, "goals", 1)
+                                  }
                                   title="+1 Gol"
                                   className="w-8 h-8 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black flex items-center justify-center font-black text-xs active:scale-90 shadow-[0_0_10px_rgba(0,245,118,0.4)]"
                                 >
@@ -375,7 +411,9 @@ export default function AdminModal() {
                               </span>
                               <div className="flex items-center gap-1.5">
                                 <button
-                                  onClick={() => decrementStat(player.id, 'assists')}
+                                  onClick={() =>
+                                    decrementStat(player.id, "assists")
+                                  }
                                   title="-1 Assist"
                                   className="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-xs font-bold active:scale-95"
                                 >
@@ -385,7 +423,9 @@ export default function AdminModal() {
                                   {player.assists}
                                 </span>
                                 <button
-                                  onClick={() => incrementStat(player.id, 'assists', 1)}
+                                  onClick={() =>
+                                    incrementStat(player.id, "assists", 1)
+                                  }
                                   title="+1 Assist"
                                   className="w-8 h-8 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-black flex items-center justify-center font-black text-xs active:scale-90 shadow-[0_0_10px_rgba(56,189,248,0.4)]"
                                 >
@@ -401,7 +441,9 @@ export default function AdminModal() {
                               </span>
                               <div className="flex items-center gap-1.5">
                                 <button
-                                  onClick={() => decrementStat(player.id, 'matches')}
+                                  onClick={() =>
+                                    decrementStat(player.id, "matches")
+                                  }
                                   title="-1 O‘yin"
                                   className="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-xs font-bold active:scale-95"
                                 >
@@ -411,7 +453,9 @@ export default function AdminModal() {
                                   {player.matches}
                                 </span>
                                 <button
-                                  onClick={() => incrementStat(player.id, 'matches', 1)}
+                                  onClick={() =>
+                                    incrementStat(player.id, "matches", 1)
+                                  }
                                   title="+1 O‘yin"
                                   className="w-8 h-8 rounded-lg bg-slate-700 hover:bg-slate-600 text-white flex items-center justify-center font-black text-xs active:scale-90"
                                 >
@@ -419,7 +463,6 @@ export default function AdminModal() {
                                 </button>
                               </div>
                             </div>
-
                           </div>
                         </div>
                       );
@@ -429,30 +472,34 @@ export default function AdminModal() {
               )}
 
               {/* TAB 2: PLAYERS MANAGEMENT (CRUD) */}
-              {activeTab === 'players' && (
+              {activeTab === "players" && (
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <div>
-                      <h4 className="text-base font-bold text-white">Sinf Futbolchilari</h4>
-                      <p className="text-xs text-slate-400">Yangi o‘yinchi qo‘shing yoki mavjudlarini tahrirlang</p>
+                      <h4 className="text-base font-bold text-white">
+                        Sinf Futbolchilari
+                      </h4>
+                      <p className="text-xs text-slate-400">
+                        Yangi o‘yinchi qo‘shing yoki mavjudlarini tahrirlang
+                      </p>
                     </div>
 
                     <button
                       onClick={() => {
                         setEditingPlayerId(null);
                         setPlayerFormData({
-                          name: '',
+                          name: "",
                           jerseyNumber: 10,
-                          position: 'Hujumchi',
-                          className: '8-D sinf',
+                          position: "Hujumchi",
+                          className: "8-D sinf",
                           goals: 0,
                           assists: 0,
                           matches: 0,
                           photoUrl: PRESET_AVATARS[0],
-                          bio: '',
+                          bio: "",
                           foot: "O‘ng",
                           height: "175 sm",
-                          mvpCount: 0
+                          mvpCount: 0,
                         });
                         setIsPlayerFormOpen(true);
                       }}
@@ -468,7 +515,9 @@ export default function AdminModal() {
                     <div className="mb-6 p-5 rounded-2xl bg-slate-900 border border-emerald-500/40 animate-in fade-in duration-200">
                       <div className="flex items-center justify-between mb-4 pb-2 border-b border-slate-800">
                         <h5 className="text-sm font-bold text-emerald-400">
-                          {editingPlayerId ? "Futbolchini tahrirlash" : "Yangi futbolchi qo‘shish"}
+                          {editingPlayerId
+                            ? "Futbolchini tahrirlash"
+                            : "Yangi futbolchi qo‘shish"}
                         </h5>
                         <button
                           type="button"
@@ -489,7 +538,12 @@ export default function AdminModal() {
                               type="text"
                               required
                               value={playerFormData.name}
-                              onChange={(e) => setPlayerFormData(prev => ({ ...prev, name: e.target.value }))}
+                              onChange={(e) =>
+                                setPlayerFormData((prev) => ({
+                                  ...prev,
+                                  name: e.target.value,
+                                }))
+                              }
                               placeholder="Masalan: Sardor Aliyev"
                               className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-400"
                             />
@@ -501,11 +555,18 @@ export default function AdminModal() {
                             </label>
                             <select
                               value={playerFormData.position}
-                              onChange={(e) => setPlayerFormData(prev => ({ ...prev, position: e.target.value }))}
+                              onChange={(e) =>
+                                setPlayerFormData((prev) => ({
+                                  ...prev,
+                                  position: e.target.value,
+                                }))
+                              }
                               className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-400"
                             >
                               <option value="Hujumchi">Hujumchi</option>
-                              <option value="Yarim himoyachi">Yarim himoyachi</option>
+                              <option value="Yarim himoyachi">
+                                Yarim himoyachi
+                              </option>
                               <option value="Himoyachi">Himoyachi</option>
                               <option value="Darvozabon">Darvozabon</option>
                             </select>
@@ -518,7 +579,12 @@ export default function AdminModal() {
                             <input
                               type="text"
                               value={playerFormData.className}
-                              onChange={(e) => setPlayerFormData(prev => ({ ...prev, className: e.target.value }))}
+                              onChange={(e) =>
+                                setPlayerFormData((prev) => ({
+                                  ...prev,
+                                  className: e.target.value,
+                                }))
+                              }
                               className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-400"
                             />
                           </div>
@@ -531,7 +597,12 @@ export default function AdminModal() {
                               type="number"
                               min="0"
                               value={playerFormData.goals}
-                              onChange={(e) => setPlayerFormData(prev => ({ ...prev, goals: e.target.value }))}
+                              onChange={(e) =>
+                                setPlayerFormData((prev) => ({
+                                  ...prev,
+                                  goals: e.target.value,
+                                }))
+                              }
                               className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-400"
                             />
                           </div>
@@ -544,7 +615,12 @@ export default function AdminModal() {
                               type="number"
                               min="0"
                               value={playerFormData.assists}
-                              onChange={(e) => setPlayerFormData(prev => ({ ...prev, assists: e.target.value }))}
+                              onChange={(e) =>
+                                setPlayerFormData((prev) => ({
+                                  ...prev,
+                                  assists: e.target.value,
+                                }))
+                              }
                               className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-400"
                             />
                           </div>
@@ -557,7 +633,12 @@ export default function AdminModal() {
                               type="number"
                               min="0"
                               value={playerFormData.matches}
-                              onChange={(e) => setPlayerFormData(prev => ({ ...prev, matches: e.target.value }))}
+                              onChange={(e) =>
+                                setPlayerFormData((prev) => ({
+                                  ...prev,
+                                  matches: e.target.value,
+                                }))
+                              }
                               className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-400"
                             />
                           </div>
@@ -582,7 +663,12 @@ export default function AdminModal() {
                                 type="text"
                                 placeholder="Rasm URL havolasi..."
                                 value={playerFormData.photoUrl}
-                                onChange={(e) => setPlayerFormData(prev => ({ ...prev, photoUrl: e.target.value }))}
+                                onChange={(e) =>
+                                  setPlayerFormData((prev) => ({
+                                    ...prev,
+                                    photoUrl: e.target.value,
+                                  }))
+                                }
                                 className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"
                               />
                               <div className="flex items-center gap-2">
@@ -624,7 +710,10 @@ export default function AdminModal() {
                   <div className="rounded-xl border border-slate-800 overflow-hidden">
                     <div className="divide-y divide-slate-800/80">
                       {players.map((p) => (
-                        <div key={p.id} className="p-3 sm:p-4 flex items-center justify-between gap-4 hover:bg-slate-900/50">
+                        <div
+                          key={p.id}
+                          className="p-3 sm:p-4 flex items-center justify-between gap-4 hover:bg-slate-900/50"
+                        >
                           <div className="flex items-center gap-3">
                             <div className="w-12 h-15 rounded-lg overflow-hidden border border-slate-700 flex-shrink-0">
                               <ImageWithFallback
@@ -635,15 +724,23 @@ export default function AdminModal() {
                               />
                             </div>
                             <div>
-                              <h5 className="text-sm font-bold text-white">{p.name}</h5>
+                              <h5 className="text-sm font-bold text-white">
+                                {p.name}
+                              </h5>
                               <div className="text-xs text-slate-400 flex items-center gap-3 mt-0.5">
                                 <span>{p.position}</span>
                                 <span>•</span>
-                                <span className="text-emerald-400 font-mono font-bold">{p.goals} gol</span>
+                                <span className="text-emerald-400 font-mono font-bold">
+                                  {p.goals} gol
+                                </span>
                                 <span>•</span>
-                                <span className="text-cyan-400 font-mono font-bold">{p.assists} assist</span>
+                                <span className="text-cyan-400 font-mono font-bold">
+                                  {p.assists} assist
+                                </span>
                                 <span>•</span>
-                                <span className="text-slate-500">{p.matches} o‘yin</span>
+                                <span className="text-slate-500">
+                                  {p.matches} o‘yin
+                                </span>
                               </div>
                             </div>
                           </div>
@@ -661,7 +758,7 @@ export default function AdminModal() {
                                 confirmDelete({
                                   title: `"${p.name}"ni o‘chirish`,
                                   message: `Haqiqatan ham "${p.name}"ni reytingdan o‘chirmoqchimisiz?`,
-                                  onConfirm: () => deletePlayer(p.id)
+                                  onConfirm: () => deletePlayer(p.id),
                                 });
                               }}
                               className="p-2 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 transition-colors"
@@ -678,40 +775,63 @@ export default function AdminModal() {
               )}
 
               {/* TAB 3: TEAM INFO & RESET */}
-              {activeTab === 'team' && (
+              {activeTab === "team" && (
                 <div className="space-y-6">
                   <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800">
-                    <h4 className="text-base font-bold text-white mb-4">Jamoa Asosiy Ma'lumotlari</h4>
-                    
+                    <h4 className="text-base font-bold text-white mb-4">
+                      Jamoa Asosiy Ma'lumotlari
+                    </h4>
+
                     <div className="space-y-4">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                          <label className="block text-xs font-semibold text-slate-300 mb-1">Jamoa nomi</label>
+                          <label className="block text-xs font-semibold text-slate-300 mb-1">
+                            Jamoa nomi
+                          </label>
                           <input
                             type="text"
                             value={teamFormData.name}
-                            onChange={(e) => setTeamFormData(prev => ({ ...prev, name: e.target.value }))}
+                            onChange={(e) =>
+                              setTeamFormData((prev) => ({
+                                ...prev,
+                                name: e.target.value,
+                              }))
+                            }
                             className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-xs font-semibold text-slate-300 mb-1">Sinf / Guruh</label>
+                          <label className="block text-xs font-semibold text-slate-300 mb-1">
+                            Sinf / Guruh
+                          </label>
                           <input
                             type="text"
                             value={teamFormData.grade}
-                            onChange={(e) => setTeamFormData(prev => ({ ...prev, grade: e.target.value }))}
+                            onChange={(e) =>
+                              setTeamFormData((prev) => ({
+                                ...prev,
+                                grade: e.target.value,
+                              }))
+                            }
                             className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-slate-300 mb-1">Shior</label>
+                        <label className="block text-xs font-semibold text-slate-300 mb-1">
+                          Shior
+                        </label>
                         <input
                           type="text"
                           value={teamFormData.motto}
-                          onChange={(e) => setTeamFormData(prev => ({ ...prev, motto: e.target.value }))}
+                          onChange={(e) =>
+                            setTeamFormData((prev) => ({
+                              ...prev,
+                              motto: e.target.value,
+                            }))
+                          }
                           className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white"
                         />
                       </div>
@@ -728,9 +848,12 @@ export default function AdminModal() {
                   {/* Reset All Player Stats to 0 */}
                   <div className="p-5 rounded-2xl bg-amber-950/20 border border-amber-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div>
-                      <h5 className="text-sm font-bold text-amber-300">Barcha statistikani 0 qilish</h5>
+                      <h5 className="text-sm font-bold text-amber-300">
+                        Barcha statistikani 0 qilish
+                      </h5>
                       <p className="text-xs text-slate-400 mt-1 max-w-md">
-                        Barcha futbolchilarning gollari, assistlari va o‘yinlarini bir bosishda 0 ga tenglashtirish.
+                        Barcha futbolchilarning gollari, assistlari va
+                        o‘yinlarini bir bosishda 0 ga tenglashtirish.
                       </p>
                     </div>
 
@@ -738,8 +861,9 @@ export default function AdminModal() {
                       onClick={() => {
                         confirmDelete({
                           title: "Statistikani 0 qilish",
-                          message: "Barcha futbolchilarning natijalari 0 ga tenglashtiriladi. Rozimisiz?",
-                          onConfirm: resetAllStatsToZero
+                          message:
+                            "Barcha futbolchilarning natijalari 0 ga tenglashtiriladi. Rozimisiz?",
+                          onConfirm: resetAllStatsToZero,
                         });
                       }}
                       className="px-4 py-2.5 rounded-xl bg-amber-600/30 hover:bg-amber-600/50 border border-amber-500/50 text-amber-300 text-xs font-bold flex items-center gap-2 transition-all whitespace-nowrap"
@@ -752,9 +876,12 @@ export default function AdminModal() {
                   {/* Reset to Factory Demo Data Section */}
                   <div className="p-5 rounded-2xl bg-red-950/20 border border-red-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div>
-                      <h5 className="text-sm font-bold text-red-400">Standart Namunaviy Ma'lumotlarga Qaytish</h5>
+                      <h5 className="text-sm font-bold text-red-400">
+                        Standart Namunaviy Ma'lumotlarga Qaytish
+                      </h5>
                       <p className="text-xs text-slate-400 mt-1 max-w-md">
-                        Barcha o‘zgarishlarni bekor qilib, dastlabki 8-D sinf tarkibiga (barcha ko‘rsatkichlar 0 holatida) qaytish.
+                        Barcha o‘zgarishlarni bekor qilib, dastlabki 8-D sinf
+                        tarkibiga (barcha ko‘rsatkichlar 0 holatida) qaytish.
                       </p>
                     </div>
 
@@ -762,8 +889,9 @@ export default function AdminModal() {
                       onClick={() => {
                         confirmDelete({
                           title: "Dastlabki holatga qaytarish",
-                          message: "Barcha kiritilgan o‘zgarishlar o‘chib, standart demo ma’lumotlar (barchasi 0) yuklanadi. Rozimisiz?",
-                          onConfirm: resetToDefaults
+                          message:
+                            "Barcha kiritilgan o‘zgarishlar o‘chib, standart demo ma’lumotlar (barchasi 0) yuklanadi. Rozimisiz?",
+                          onConfirm: resetToDefaults,
                         });
                       }}
                       className="px-4 py-2.5 rounded-xl bg-red-600/30 hover:bg-red-600/50 border border-red-500/50 text-red-300 text-xs font-bold flex items-center gap-2 transition-all whitespace-nowrap"
@@ -774,7 +902,6 @@ export default function AdminModal() {
                   </div>
                 </div>
               )}
-
             </div>
 
             {/* Bottom Admin Bar with Logout */}
@@ -799,10 +926,8 @@ export default function AdminModal() {
                 </button>
               </div>
             </div>
-
           </div>
         )}
-
       </div>
     </div>
   );
